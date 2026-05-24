@@ -1,66 +1,75 @@
-# MangoVision
+# FrontMangoVision — Frontend del Sistema MangoVision
 
-Sistema de Reconocimiento de Enfermedades del Mango Kent mediante Deep Learning.
+Aplicación web React (UI) del sistema de reconocimiento de enfermedades del Mango Kent.
 
-**Cliente:** ARA Export S.A.C. — Casma / Trujillo, Perú
-**Universidad:** Universidad Privada Antenor Orrego — Facultad de Ingeniería
+- **Backend (API + modelo IA):** https://github.com/DannielMorillas/BackMangoVision
+- **Cliente:** ARA Export S.A.C. — Casma / Trujillo, Perú
+- **Universidad:** Universidad Privada Antenor Orrego — Facultad de Ingeniería
 
 ---
 
-## Estructura del repositorio
-
-```
-MangoVision/
-├── backend/        FastAPI + SQLAlchemy + Alembic (API REST + inferencia)
-├── frontend/       React + Vite + Ant Design (UI)
-├── ml/             Notebooks de entrenamiento YOLOv8 / U-Net y artefactos del modelo
-├── db/             Scripts SQL de seed y catálogo de enfermedades
-├── docs/           Documentación viva del proyecto, sprints y evidencias
-└── docker-compose.yml
-```
-
 ## Stack técnico
 
-| Capa | Tecnología | Versión objetivo |
+| Capa | Tecnología | Versión |
 |---|---|---|
-| Frontend | React + Vite + TypeScript + Ant Design | React 19, Vite 8 |
-| Backend | FastAPI + SQLAlchemy + Alembic | Python 3.11+ (3.12 OK) |
-| BD | PostgreSQL | 16 |
-| Storage de imágenes | MinIO (compatible S3) | RELEASE.2025 |
-| Modelos IA | YOLOv8 (detección) + U-Net (severidad) | Ultralytics 8.x |
-| Auth | JWT (HS256, 8h) + bcrypt | python-jose, passlib |
-| Tests | Pytest (backend), Vitest (frontend) | cobertura ≥ 70% |
+| UI | React + TypeScript | React 19 |
+| Bundler / dev server | Vite | 6.x |
+| Estilos | Tailwind CSS | 4.x |
+| Routing | React Router | 7.x |
+| Iconos | lucide-react | latest |
+| Tests | Vitest + @testing-library/react | 2.x |
 
-## Cómo levantar el entorno (desarrollo)
+## Cómo levantar el frontend
 
-```bash
-# 1. Copiar variables de entorno
-cp .env.example .env
+```powershell
+# Si npm devuelve UNABLE_TO_VERIFY_LEAF_SIGNATURE (antivirus inspeccionando TLS):
+$env:NODE_OPTIONS = "--use-system-ca"
 
-# 2. Levantar Postgres + MinIO
-docker compose up -d postgres minio
-
-# 3. Backend
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1     # Windows PowerShell
-pip install -r requirements.txt
-alembic upgrade head
-uvicorn app.main:app --reload --port 8000
-
-# 4. Frontend
-cd ../frontend
+cd frontend
 npm install
+
+# Dev server (proxy /api -> http://localhost:8000)
 npm run dev
+# Abrir http://localhost:5173
+
+# Tests
+npm test
 ```
 
-## Documentación SCRUM
+> El backend debe estar corriendo en `localhost:8000` (ver [BackMangoVision](https://github.com/DannielMorillas/BackMangoVision) para instrucciones).
 
-La gestión del proyecto (sprints, historias, métricas) está en `../Scrum/`.
-Las evidencias de cada HU/EN cerrado están en `docs/sprints/sprint-N/evidencias/`.
+## Estructura
 
-## Ramas
+```
+frontend/
+├── src/
+│   ├── pages/          LandingPage, LoginPage, DashboardPage, AdminUsersPage, Forgot/Reset
+│   ├── components/     Navbar, Footer, DiseaseCard, ProtectedRoute
+│   ├── hooks/          AuthContext (estado de sesión + JWT)
+│   ├── services/       api.ts, auth.ts, admin.ts, diseases.ts
+│   ├── types/          disease.ts, user.ts
+│   └── test/           setup.ts, render.tsx (helper con AuthProvider + MemoryRouter)
+├── public/
+├── index.html
+├── vite.config.ts
+└── vitest.config.ts
+```
 
-- `main` — código estable, releases.
-- `develop` — integración continua del sprint en curso.
-- Feature branches: `feature/HU-XXX-titulo-corto`.
+## Estado actual (Sprint 1 cerrado)
+
+| Test suite | Cantidad | Estado |
+|---|---|---|
+| LandingPage (HU-001, HU-002, HU-003) | 6 | ✅ |
+| LoginPage (HU-004, HU-005, HU-006 link) | 4 | ✅ |
+| ProtectedRoute (HU-005, HU-007) | 5 | ✅ |
+| DiseaseCard | 3 | ✅ |
+| **Total** | **18** | **✅** |
+
+## Equipo
+
+| Miembro | Rol Scrum |
+|---|---|
+| Walter Cueva Chávez | Portfolio Manager / Asesor |
+| Patrick Isla | Product Owner / Investigador Principal / Dev |
+| Daniel Fabian Morillas Chamache | Project Manager |
+| Johan Jhosep Juares Olano | Scrum Master |
