@@ -70,6 +70,5 @@ frontend/
 | Miembro | Rol Scrum |
 |---|---|
 | Walter Cueva Chávez | Portfolio Manager / Asesor |
-| Patrick Isla | Product Owner / Investigador Principal / Dev |
 | Daniel Fabian Morillas Chamache | Project Manager |
 | Johan Jhosep Juares Olano | Scrum Master |
